@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище user57_dbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="KP_Categories">
+    <Key>
+      <PropertyRef Name="CategoryID" />
+    </Key>
+    <Property Name="CategoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <EntityType Name="KP_Clients">
+    <Key>
+      <PropertyRef Name="ClientID" />
+    </Key>
+    <Property Name="ClientID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FullName" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="50" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="Address" Type="nvarchar" MaxLength="300" />
+    <Property Name="PhotoPath" Type="nvarchar" MaxLength="255" />
+    <Property Name="Notes" Type="nvarchar" MaxLength="500" />
+    <Property Name="CreatedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="KP_Components">
+    <Key>
+      <PropertyRef Name="ComponentID" />
+    </Key>
+    <Property Name="ComponentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="CategoryID" Type="int" />
+    <Property Name="Specs" Type="nvarchar" MaxLength="500" />
+    <Property Name="RetailPrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="WholesalePrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="SupplierID" Type="int" />
+    <Property Name="StockQuantity" Type="int" />
+    <Property Name="ImagePath" Type="nvarchar" MaxLength="255" />
+    <Property Name="Notes" Type="nvarchar" MaxLength="500" />
+    <Property Name="LastUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="KP_Images">
+    <Key>
+      <PropertyRef Name="ImageID" />
+    </Key>
+    <Property Name="ImageID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="EntityType" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="EntityID" Type="int" Nullable="false" />
+    <Property Name="ImageData" Type="varbinary(max)" />
+    <Property Name="ImagePath" Type="nvarchar" MaxLength="255" />
+    <Property Name="UploadDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="KP_OrderItems">
+    <Key>
+      <PropertyRef Name="OrderItemID" />
+    </Key>
+    <Property Name="OrderItemID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OrderID" Type="int" />
+    <Property Name="ComponentID" Type="int" />
+    <Property Name="Quantity" Type="int" Nullable="false" />
+    <Property Name="PriceAtOrder" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="LineTotal" Type="decimal" Precision="21" Scale="2" StoreGeneratedPattern="Computed" />
+  </EntityType>
+  <EntityType Name="KP_Orders">
+    <Key>
+      <PropertyRef Name="OrderID" />
+    </Key>
+    <Property Name="OrderID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientID" Type="int" />
+    <Property Name="OrderDate" Type="date" Nullable="false" />
+    <Property Name="DueDate" Type="date" Nullable="false" />
+    <Property Name="IsPaid" Type="bit" Nullable="false" />
+    <Property Name="TotalAmount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="Status" Type="nvarchar" MaxLength="50" />
+    <Property Name="Notes" Type="nvarchar" MaxLength="500" />
+    <Property Name="CompletedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="KP_Suppliers">
+    <Key>
+      <PropertyRef Name="SupplierID" />
+    </Key>
+    <Property Name="SupplierID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="Contact" Type="nvarchar" MaxLength="200" />
+    <Property Name="Address" Type="nvarchar" MaxLength="300" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="50" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="Website" Type="nvarchar" MaxLength="150" />
+    <Property Name="Notes" Type="nvarchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="KP_Users">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Username" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="PasswordHash" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Role" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="FullName" Type="nvarchar" MaxLength="100" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="LastLogin" Type="datetime" />
+    <Property Name="CreatedDate" Type="datetime" />
+  </EntityType>
+  <Association Name="FK__KP_Compon__Categ__10CB707D">
+    <End Role="KP_Categories" Type="Self.KP_Categories" Multiplicity="0..1" />
+    <End Role="KP_Components" Type="Self.KP_Components" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KP_Categories">
+        <PropertyRef Name="CategoryID" />
+      </Principal>
+      <Dependent Role="KP_Components">
+        <PropertyRef Name="CategoryID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KP_Compon__Suppl__13A7DD28">
+    <End Role="KP_Suppliers" Type="Self.KP_Suppliers" Multiplicity="0..1" />
+    <End Role="KP_Components" Type="Self.KP_Components" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KP_Suppliers">
+        <PropertyRef Name="SupplierID" />
+      </Principal>
+      <Dependent Role="KP_Components">
+        <PropertyRef Name="SupplierID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KP_OrderI__Compo__200DB40D">
+    <End Role="KP_Components" Type="Self.KP_Components" Multiplicity="0..1" />
+    <End Role="KP_OrderItems" Type="Self.KP_OrderItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KP_Components">
+        <PropertyRef Name="ComponentID" />
+      </Principal>
+      <Dependent Role="KP_OrderItems">
+        <PropertyRef Name="ComponentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KP_OrderI__Order__1F198FD4">
+    <End Role="KP_Orders" Type="Self.KP_Orders" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="KP_OrderItems" Type="Self.KP_OrderItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KP_Orders">
+        <PropertyRef Name="OrderID" />
+      </Principal>
+      <Dependent Role="KP_OrderItems">
+        <PropertyRef Name="OrderID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KP_Orders__Clien__1960B67E">
+    <End Role="KP_Clients" Type="Self.KP_Clients" Multiplicity="0..1" />
+    <End Role="KP_Orders" Type="Self.KP_Orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KP_Clients">
+        <PropertyRef Name="ClientID" />
+      </Principal>
+      <Dependent Role="KP_Orders">
+        <PropertyRef Name="ClientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище user57_dbModelContainer">
+    <EntitySet Name="KP_Categories" EntityType="Self.KP_Categories" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KP_Clients" EntityType="Self.KP_Clients" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KP_Components" EntityType="Self.KP_Components" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KP_Images" EntityType="Self.KP_Images" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KP_OrderItems" EntityType="Self.KP_OrderItems" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KP_Orders" EntityType="Self.KP_Orders" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KP_Suppliers" EntityType="Self.KP_Suppliers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KP_Users" EntityType="Self.KP_Users" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__KP_Compon__Categ__10CB707D" Association="Self.FK__KP_Compon__Categ__10CB707D">
+      <End Role="KP_Categories" EntitySet="KP_Categories" />
+      <End Role="KP_Components" EntitySet="KP_Components" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KP_Compon__Suppl__13A7DD28" Association="Self.FK__KP_Compon__Suppl__13A7DD28">
+      <End Role="KP_Suppliers" EntitySet="KP_Suppliers" />
+      <End Role="KP_Components" EntitySet="KP_Components" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KP_OrderI__Compo__200DB40D" Association="Self.FK__KP_OrderI__Compo__200DB40D">
+      <End Role="KP_Components" EntitySet="KP_Components" />
+      <End Role="KP_OrderItems" EntitySet="KP_OrderItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KP_OrderI__Order__1F198FD4" Association="Self.FK__KP_OrderI__Order__1F198FD4">
+      <End Role="KP_Orders" EntitySet="KP_Orders" />
+      <End Role="KP_OrderItems" EntitySet="KP_OrderItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KP_Orders__Clien__1960B67E" Association="Self.FK__KP_Orders__Clien__1960B67E">
+      <End Role="KP_Clients" EntitySet="KP_Clients" />
+      <End Role="KP_Orders" EntitySet="KP_Orders" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

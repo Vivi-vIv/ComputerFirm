@@ -1,0 +1,90 @@
+﻿<Page x:Class="ComputerFirm.OrdersView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:ComputerFirm"
+      mc:Ignorable="d"
+      d:DesignHeight="650"
+      d:DesignWidth="1290"
+      Title="Заказы"
+      Loaded="OrdersView_Loaded">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Заказы" Style="{StaticResource PageTitleStyle}" Margin="0"/>
+            <TextBlock Text="Просмотр, создание и управление заказами клиентов" Style="{StaticResource HintTextStyle}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="230"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Клиент:" Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="ClientFilterComboBox" Grid.Column="1" DisplayMemberPath="FullName" SelectedValuePath="ClientID" Margin="0,0,20,0"/>
+
+                <TextBlock Grid.Column="2" Text="Срок:" Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <DatePicker x:Name="DueDateFilter" Grid.Column="3" Margin="0,0,20,0"/>
+
+                <TextBlock Grid.Column="4" Text="Оплата:" Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="PaymentFilterComboBox" Grid.Column="5" Margin="0,0,20,0">
+                    <ComboBoxItem Content="Все" IsSelected="True"/>
+                    <ComboBoxItem Content="Оплачено"/>
+                    <ComboBoxItem Content="Не оплачено"/>
+                </ComboBox>
+
+                <Button Grid.Column="7" Content="Применить" Style="{StaticResource PrimaryButtonStyle}" Margin="0" Click="ApplyFilterButton_Click"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="SearchTextBox" TextChanged="SearchTextBox_TextChanged" Margin="0,0,15,0"/>
+                <Button Grid.Column="1" Content="Создать заказ" Style="{StaticResource PrimaryButtonStyle}" Margin="0" Click="CreateOrderButton_Click"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3" Style="{StaticResource CardStyle}" Padding="0" Margin="0,0,0,15">
+            <DataGrid x:Name="OrdersDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" BorderThickness="0" SelectionMode="Single" MouseDoubleClick="OrdersDataGrid_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="№" Binding="{Binding OrderID}" Width="60"/>
+                    <DataGridTextColumn Header="Клиент" Binding="{Binding KP_Clients.FullName}" Width="*"/>
+                    <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDate, StringFormat=dd.MM.yyyy}" Width="125"/>
+                    <DataGridTextColumn Header="Срок изготовления" Binding="{Binding DueDate, StringFormat=dd.MM.yyyy}" Width="150"/>
+                    <DataGridTextColumn Header="Оплата" Binding="{Binding PaymentText}" Width="110"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="140"/>
+                    <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding TotalAmount, StringFormat=N2}" Width="130"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal">
+            <Button Content="Изменить" Style="{StaticResource SecondaryButtonStyle}" Click="EditOrderButton_Click"/>
+            <Button Content="Удалить" Style="{StaticResource DangerButtonStyle}" Click="DeleteOrderButton_Click"/>
+            <Button Content="Печать счёта" Style="{StaticResource SecondaryButtonStyle}" Click="InvoiceButton_Click"/>
+            <Button Content="Обновить" Style="{StaticResource SecondaryButtonStyle}" Margin="0" Click="RefreshButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,103 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|c:\\users\\rotan\\desktop\\4 \u043A\u0443\u0440\u0441\\\u0443\u043F 03\\computerfirm\\computerfirm\\ordereditwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|solutionrelative:computerfirm\\ordereditwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|c:\\users\\rotan\\desktop\\4 \u043A\u0443\u0440\u0441\\\u0443\u043F 03\\computerfirm\\computerfirm\\componentsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|solutionrelative:computerfirm\\componentsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|c:\\users\\rotan\\desktop\\4 \u043A\u0443\u0440\u0441\\\u0443\u043F 03\\computerfirm\\computerfirm\\componentsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|solutionrelative:computerfirm\\componentsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|c:\\users\\rotan\\desktop\\4 \u043A\u0443\u0440\u0441\\\u0443\u043F 03\\computerfirm\\computerfirm\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|solutionrelative:computerfirm\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\computerfirm\\categoriesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{EC102517-2DEF-41E6-9BB2-1C073D6FDA2C}|ComputerFirm\\ComputerFirm.csproj|solutionrelative:computerfirm\\categoriesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "OrderEditWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\OrderEditWindow.xaml.cs",
+              "RelativeDocumentMoniker": "ComputerFirm\\OrderEditWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\OrderEditWindow.xaml.cs*",
+              "RelativeToolTip": "ComputerFirm\\OrderEditWindow.xaml.cs*",
+              "ViewState": "AgIAAPMAAAAAAAAAAAAAAPQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T11:24:19.602Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ComponentsView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\ComponentsView.xaml.cs",
+              "RelativeDocumentMoniker": "ComputerFirm\\ComponentsView.xaml.cs",
+              "ToolTip": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\ComponentsView.xaml.cs",
+              "RelativeToolTip": "ComputerFirm\\ComponentsView.xaml.cs",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAqwJoAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T11:15:45.132Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ComponentsView.xaml",
+              "DocumentMoniker": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\ComponentsView.xaml",
+              "RelativeDocumentMoniker": "ComputerFirm\\ComponentsView.xaml",
+              "ToolTip": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\ComponentsView.xaml",
+              "RelativeToolTip": "ComputerFirm\\ComponentsView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-10T11:15:12.003Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "LoginWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\LoginWindow.xaml.cs",
+              "RelativeDocumentMoniker": "ComputerFirm\\LoginWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\LoginWindow.xaml.cs",
+              "RelativeToolTip": "ComputerFirm\\LoginWindow.xaml.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAuwDgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:11:28.166Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CategoriesView.xaml",
+              "DocumentMoniker": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\CategoriesView.xaml",
+              "RelativeDocumentMoniker": "ComputerFirm\\CategoriesView.xaml",
+              "ToolTip": "C:\\Users\\rotan\\Desktop\\4 \u043A\u0443\u0440\u0441\\\u0423\u041F 03\\ComputerFirm\\ComputerFirm\\CategoriesView.xaml",
+              "RelativeToolTip": "ComputerFirm\\CategoriesView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-03T10:31:40.724Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

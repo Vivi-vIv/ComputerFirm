@@ -1,0 +1,73 @@
+﻿<Window x:Class="ComputerFirm.ComponentSelectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ComputerFirm"
+        mc:Ignorable="d"
+        Title="Выбор комплектующего"
+        Width="950"
+        Height="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Выбор комплектующего" Style="{StaticResource PageTitleStyle}" Margin="0"/>
+            <TextBlock Text="Выберите комплектующее и укажите количество для заказа" Style="{StaticResource HintTextStyle}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="230"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Категория:" Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CategoryFilterComboBox" Grid.Column="1" DisplayMemberPath="Name" SelectedValuePath="CategoryID" Margin="0,0,20,0" SelectionChanged="CategoryFilterComboBox_SelectionChanged"/>
+
+                <TextBlock Grid.Column="2" Text="Поиск:" Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="SearchTextBox" Grid.Column="3" TextChanged="SearchTextBox_TextChanged"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Padding="0" Margin="0,0,0,15">
+            <DataGrid x:Name="ComponentsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" BorderThickness="0" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Категория" Binding="{Binding KP_Categories.Name}" Width="160"/>
+                    <DataGridTextColumn Header="Характеристики" Binding="{Binding Specs}" Width="260"/>
+                    <DataGridTextColumn Header="Цена, ₽" Binding="{Binding RetailPrice, StringFormat=N2}" Width="120"/>
+                    <DataGridTextColumn Header="Остаток" Binding="{Binding StockQuantity}" Width="90"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" Text="Количество:" Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox x:Name="QuantityTextBox" Grid.Column="1" Text="1" HorizontalContentAlignment="Center"/>
+
+            <StackPanel Grid.Column="3" Orientation="Horizontal">
+                <Button Content="Отмена" Style="{StaticResource SecondaryButtonStyle}" Click="CancelButton_Click"/>
+                <Button Content="Добавить" Style="{StaticResource PrimaryButtonStyle}" Margin="0" Click="SelectButton_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

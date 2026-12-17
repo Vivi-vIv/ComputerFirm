@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="52d3a81f114047948448a4a625e66eb2" Name="Diagram1">
+        <EntityTypeShape EntityType="user57_dbModel.KP_Categories" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="user57_dbModel.KP_Clients" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="user57_dbModel.KP_Components" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="user57_dbModel.KP_Images" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="user57_dbModel.KP_OrderItems" Width="1.5" PointX="5.25" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="user57_dbModel.KP_Orders" Width="1.5" PointX="3" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="user57_dbModel.KP_Suppliers" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="user57_dbModel.KP_Users" Width="1.5" PointX="4.75" PointY="5.75" IsExpanded="true" />
+        <AssociationConnector Association="user57_dbModel.FK__KP_Compon__Categ__10CB707D" ManuallyRouted="false" />
+        <AssociationConnector Association="user57_dbModel.FK__KP_Orders__Clien__1960B67E" ManuallyRouted="false" />
+        <AssociationConnector Association="user57_dbModel.FK__KP_Compon__Suppl__13A7DD28" ManuallyRouted="false" />
+        <AssociationConnector Association="user57_dbModel.FK__KP_OrderI__Compo__200DB40D" ManuallyRouted="false" />
+        <AssociationConnector Association="user57_dbModel.FK__KP_OrderI__Order__1F198FD4" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
